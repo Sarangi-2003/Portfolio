@@ -45,6 +45,7 @@ import new_marathaLogo from './assets/education_logo/new_maratha.png';
 import ecommercewebLogo from './assets/work_logo/ecommerceweb.png';
 import portfolio1Logo from './assets/work_logo/portfolio1.png';
 import portfolioLogo from './assets/work_logo/portfolio.png';
+import horizonbankLogo from './assets/work_logo/horizonbank.png';
 
 export const SkillsInfo = [
   {
@@ -195,7 +196,17 @@ export const SkillsInfo = [
         "A modern, single-page application built to showcase my developer profile, skills, and technical projects. Built using a component-based architecture for maximum reusability, featuring smooth section routing, and optimized image assets.",
       image: portfolioLogo,
       tags: ["React JS", "Tailwind CSS", "Animation", "Javascript"],
-      github: "",
-      vercel: "",
+      github: "https://github.com/Sarangi-2003/Portfollio-Website",
+      vercel: "https://portfollio-website-iota.vercel.app/",
+    },
+    {
+      id: 3,
+      title: "Horizon Bank Management System",
+      description:
+        "A modern, single-page application built to showcase my developer profile, skills, and technical projects. Built using a component-based architecture for maximum reusability, featuring smooth section routing, and optimized image assets.",
+      image: horizonbankLogo,
+      tags: ["Next.js", "React js", "Typescript", "Tailwind CSS", "shadcn/ui", "Appwrite", "Dwolla", "Sentry", "Plaid", "Tailwind CSS"],
+      github: "https://github.com/Sarangi-2003/banking",
+      vercel: "https://banking-mw87wxf4x-sarangi1.vercel.app",
     },
   ];  
