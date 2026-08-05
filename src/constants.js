@@ -203,7 +203,7 @@ export const SkillsInfo = [
       id: 3,
       title: "Horizon Bank Management System",
       description:
-        "A modern, single-page application built to showcase my developer profile, skills, and technical projects. Built using a component-based architecture for maximum reusability, featuring smooth section routing, and optimized image assets.",
+        "Developed a responsive banking dashboard with secure bank integration, real-time account management, transaction history, and fund transfers.",
       image: horizonbankLogo,
       tags: ["Next.js", "React js", "Typescript", "Tailwind CSS", "shadcn/ui", "Appwrite", "Dwolla", "Sentry", "Plaid", "Tailwind CSS"],
       github: "https://github.com/Sarangi-2003/banking",
