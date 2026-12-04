@@ -4,20 +4,42 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState(false);
+  const [activeSection, setActiveSection] = useState("about");
   const [isScrolled, setIsScrolled] = useState(false);
 
-  //Check scroll and change navbar background
+  // Check scroll and change navbar background + active section
   useEffect(() => {
+    const sections = document.querySelectorAll("section[id]");
+    
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        rootMargin: "-20% 0px -60% 0px",
+        threshold: 0.1,
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
 
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    
+    return () => {
+      sections.forEach((section) => observer.unobserve(section));
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
-  //Smooth scroll function
+  // Smooth scroll function
   const handleMenuItemClick = (sectionId) => {
     setActiveSection(sectionId);
     setIsOpen(false);
@@ -39,56 +61,61 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition duration-300 px-[7vw] md:px-[7vw] lg:px-[20vw] ${
+      className={`fixed top-0 w-full z-50 transition-all duration-300 px-4 sm:px-6 lg:px-8 ${
         isScrolled
-          ? "bg-[#050414] bg-opacity-50 backdrop-blur-md shadow-md"
+          ? "bg-[#050414]/80 backdrop-blur-xl shadow-xl border-b border-white/10"
           : "bg-transparent"
       }`}
     >
-      <div className="text-white py-5 flex justify-between items-center">
+      <div className="text-white py-4 sm:py-5 flex justify-between items-center">
         {/* Logo */}
-        <div className="text-lg font-semibold cursor-pointer">
+        <div className="text-lg sm:text-xl font-semibold cursor-pointer select-none">
           <span className="text-[#8245ec]">&lt;</span>
-          <span className="text-white">Sarangi</span>
+          <span className="text-white font-medium">Sarangi</span>
           <span className="text-[#8245ec]">/</span>
-          <span className="text-white">Lachake</span>
+          <span className="text-white font-medium">Lachake</span>
           <span className="text-[#8245ec]">&gt;</span>
         </div>
 
         {/* Desktop Menu */}
-        <ul className="hidden md:flex space-x-8 text-gray-300">
+        <ul className="hidden md:flex space-x-1 text-gray-300">
           {menuItems.map((item) => (
-            <li
-              key={item.id}
-              className={`cursor-pointer hover:text-[#8245ec] ${
-                activeSection === item.id ? "text-[#8245ec]" : ""
-              }`}
-            >
-              <button onClick={() => handleMenuItemClick(item.id)}>
+            <li key={item.id}>
+              <button
+                onClick={() => handleMenuItemClick(item.id)}
+                className={`relative px-4 py-2 rounded-lg font-medium transition-all duration-300 ${
+                  activeSection === item.id
+                    ? "text-[#8245ec] bg-[#8245ec]/10"
+                    : "hover:text-white hover:bg-white/5"
+                }`}
+              >
                 {item.label}
+                {activeSection === item.id && (
+                  <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-[#8245ec] rounded-full" />
+                )}
               </button>
             </li>
           ))}
         </ul>
 
         {/* Social Media Icons */}
-        <div className="hidden md:flex space-x-4">
+        <div className="hidden md:flex space-x-3">
           <a
-            href="https://github.com/Sarangi-2003/Sarangi-2003.git"
+            href="https://github.com/Sarangi-2003"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-300 hover:text-[#8245ec]"
+            className="text-gray-300 hover:text-[#8245ec] transition-colors p-2 rounded-lg hover:bg-white/5"
           >
-            <FaGithub size={24} />
+            <FaGithub size={22} />
           </a>
 
           <a
-            href="http://www.linkedin.com/in/sarangi-lachake-12031b233"
+            href="https://www.linkedin.com/in/sarangi-lachake-12031b233"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-300 hover:text-[#8245ec]"
+            className="text-gray-300 hover:text-[#8245ec] transition-colors p-2 rounded-lg hover:bg-white/5"
           >
-            <FaLinkedin size={24} />
+            <FaLinkedin size={22} />
           </a>
         </div>
 
@@ -96,12 +123,12 @@ const Navbar = () => {
         <div className="md:hidden">
           {isOpen ? (
             <FiX
-              className="text-3xl text-[#8245ec] cursor-pointer"
+              className="text-2xl text-[#8245ec] cursor-pointer p-2 rounded-lg hover:bg-white/5 transition-colors"
               onClick={() => setIsOpen(false)}
             />
           ) : (
             <FiMenu
-              className="text-3xl text-[#8245ec] cursor-pointer"
+              className="text-2xl text-[#8245ec] cursor-pointer p-2 rounded-lg hover:bg-white/5 transition-colors"
               onClick={() => setIsOpen(true)}
             />
           )}
@@ -110,35 +137,37 @@ const Navbar = () => {
 
       {/* Mobile Menu Items */}
       {isOpen && (
-        <div className="absolute top-16 left-1/2 transform -translate-x-1/2 w-4/5 bg-[#050414] bg-opacity-50 backdrop-blur-lg z-50 rounded-lg shadow-lg">
-          <ul className="flex flex-col items-center space-y-4 py-4 text-gray-300">
+        <div className="absolute top-full left-0 right-0 md:hidden bg-[#050414]/95 backdrop-blur-xl border-t border-white/10 shadow-2xl animate-slideDown">
+          <ul className="flex flex-col items-center space-y-2 py-6 text-gray-300">
             {menuItems.map((item) => (
-              <li
-                key={item.id}
-                className={`cursor-pointer hover:text-white ${
-                  activeSection === item.id ? "text-[#8245ec]" : ""
-                }`}
-              >
-                <button onClick={() => handleMenuItemClick(item.id)}>
+              <li key={item.id}>
+                <button
+                  onClick={() => handleMenuItemClick(item.id)}
+                  className={`w-full px-6 py-3 rounded-xl text-left font-medium transition-all duration-300 ${
+                    activeSection === item.id
+                      ? "text-[#8245ec] bg-[#8245ec]/10"
+                      : "hover:text-white hover:bg-white/5"
+                  }`}
+                >
                   {item.label}
                 </button>
               </li>
             ))}
-            <div className="flex space-x-4">
+            <div className="flex space-x-4 pt-4 border-t border-white/10 mt-2">
               <a
-                href="https://github.com/Sarangi-2003/Sarangi-2003.git"
+                href="https://github.com/Sarangi-2003"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white"
+                className="text-gray-300 hover:text-white transition-colors p-2 rounded-lg hover:bg-white/5"
               >
                 <FaGithub size={24} />
               </a>
 
               <a
-                href="http://www.linkedin.com/in/sarangi-lachake-12031b233"
+                href="https://www.linkedin.com/in/sarangi-lachake-12031b233"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white"
+                className="text-gray-300 hover:text-white transition-colors p-2 rounded-lg hover:bg-white/5"
               >
                 <FaLinkedin size={24} />
               </a>

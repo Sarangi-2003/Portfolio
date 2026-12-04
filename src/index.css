@@ -12,7 +12,38 @@ html {
     scroll-behavior: smooth;
 }
 
-@Layer utilities {
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050414;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #8245ec, #a855f7);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #a855f7, #8245ec);
+}
+
+/* Selection */
+::selection {
+    background: #8245ec;
+    color: white;
+}
+
+/* Focus visible */
+*:focus-visible {
+    outline: 2px solid #8245ec;
+    outline-offset: 2px;
+}
+
+@layer utilities {
     .clip-path-custom {
         clip-path: polygon(0 0, 100% 0, 100% 98%, 75% 95%, 0 100%);
     }
@@ -21,5 +52,135 @@ html {
     }
     .clip-path-custom-3 {
         clip-path: polygon(0 0, 100% 0, 100% 98%, 75% 96%, 0 100%);
-      }
+    }
+    
+    /* Animations */
+    .animate-fadeIn {
+        animation: fadeIn 0.3s ease-out;
+    }
+    
+    .animate-slideUp {
+        animation: slideUp 0.4s ease-out;
+    }
+    
+    .animate-slideDown {
+        animation: slideDown 0.3s ease-out;
+    }
+    
+    .animate-float {
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    .animate-pulse-ring {
+        animation: pulseRing 2s ease-out infinite;
+    }
+    
+    /* Gradient text */
+    .gradient-text {
+        background: linear-gradient(135deg, #8245ec, #a855f7, #06b6d4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    /* Glassmorphism */
+    .glass {
+        background: rgba(15, 15, 35, 0.8);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .glass-strong {
+        background: rgba(10, 10, 30, 0.9);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+}
+
+/* Keyframes */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulseRing {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Toast customization */
+.Toastify__toast-container {
+    z-index: 9999;
+}
+
+.Toastify__toast {
+    border-radius: 12px !important;
+    font-family: "Poppins", sans-serif !important;
+}
+
+.Toastify__toast--success {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+}
+
+.Toastify__toast--error {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+}
+
+.Toastify__progress-bar {
+    background: white !important;
 }
