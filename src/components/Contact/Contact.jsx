@@ -1,80 +1,62 @@
-import { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
+import { useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { FaEnvelope, FaUser, FaFileAlt, FaCommentDots } from "react-icons/fa";
 
 /*
- * EMAILJS SETUP REQUIRED:
- * 1. Go to https://www.emailjs.com/ and create an account
- * 2. Add an Email Service (Gmail, Outlook, etc.) → Get SERVICE_ID
- * 3. Create an Email Template → Get TEMPLATE_ID
- * 4. Get your PUBLIC_KEY from Account → API Keys
- * 5. Replace the values in sendEmail() function below:
- *    - service_15iegoo → YOUR_SERVICE_ID
- *    - template_atjvyb7 → YOUR_TEMPLATE_ID
- *    - 1TEA9kJQgZNW1D87R → YOUR_PUBLIC_KEY
- * 6. Template should use these variables: {{user_email}}, {{user_name}}, {{subject}}, {{message}}
+ * FORMSPREE SETUP:
+ * Form ID: mvkrpvza
+ * Endpoint: https://formspree.io/f/mvkrpvza
  */
 
 const Contact = () => {
-  const form = useRef();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState({
-    user_email: '',
-    user_name: '',
-    subject: '',
-    message: ''
-  });
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const sendEmail = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    emailjs
-      .sendForm(
-        "service_15iegoo",
-        "template_atjvyb7",
-        form.current,
-        "1TEA9kJQgZNW1D87R"
-      )
-      .then(
-        () => {
-          setIsSubmitting(false);
-          form.current.reset();
-          setFormData({ user_email: '', user_name: '', subject: '', message: '' });
-          toast.success("Message sent successfully! ✅", {
-            position: "top-right",
-            autoClose: 3000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            theme: "dark",
-          });
+    const form = e.target;
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch("https://formspree.io/f/mvkrpvza", {
+        method: "POST",
+        body: formData,
+        headers: {
+          "Accept": "application/json",
         },
-        (error) => {
-          setIsSubmitting(false);
-          console.error("EmailJS Error:", error);
-          console.error("Error details:", error.text || error.message || error);
-          toast.error(`Failed: ${error.text || error.message || "Please check credentials"}`, {
-            position: "top-right",
-            autoClose: 5000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            theme: "dark",
-          });
-        }
-      );
+      });
+
+      if (response.ok) {
+        form.reset();
+        toast.success("Message sent successfully! ✅", {
+          position: "top-right",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          theme: "dark",
+        });
+      } else {
+        const data = await response.json();
+        throw new Error(data.errors?.[0]?.message || "Failed to send");
+      }
+    } catch (error) {
+      console.error("Formspree Error:", error);
+      toast.error(`Failed: ${error.message || "Please try again"}`, {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        theme: "dark",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const inputs = [
@@ -118,7 +100,7 @@ const Contact = () => {
             <p className="text-gray-400 text-center mt-2">Let's build something amazing together</p>
           </div>
 
-          <form ref={form} onSubmit={sendEmail} className="p-6 sm:p-8 space-y-5">
+          <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-5">
             {/* Input Fields */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {inputs.map((input) => (
@@ -134,8 +116,6 @@ const Contact = () => {
                       type={input.type}
                       name={input.name}
                       id={input.name}
-                      value={formData[input.name]}
-                      onChange={handleChange}
                       required
                       className="w-full pl-10 pr-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 focus:bg-white/10 transition-all duration-300"
                       placeholder=" "
@@ -157,8 +137,6 @@ const Contact = () => {
                 <textarea
                   name="message"
                   id="message"
-                  value={formData.message}
-                  onChange={handleChange}
                   rows="5"
                   required
                   className="w-full pl-10 pr-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 focus:bg-white/10 transition-all duration-300 resize-none"
