@@ -4,6 +4,19 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { FaEnvelope, FaUser, FaFileAlt, FaCommentDots } from "react-icons/fa";
 
+/*
+ * EMAILJS SETUP REQUIRED:
+ * 1. Go to https://www.emailjs.com/ and create an account
+ * 2. Add an Email Service (Gmail, Outlook, etc.) → Get SERVICE_ID
+ * 3. Create an Email Template → Get TEMPLATE_ID
+ * 4. Get your PUBLIC_KEY from Account → API Keys
+ * 5. Replace the values in sendEmail() function below:
+ *    - service_15iegoo → YOUR_SERVICE_ID
+ *    - template_atjvyb7 → YOUR_TEMPLATE_ID
+ *    - 1TEA9kJQgZNW1D87R → YOUR_PUBLIC_KEY
+ * 6. Template should use these variables: {{user_email}}, {{user_name}}, {{subject}}, {{message}}
+ */
+
 const Contact = () => {
   const form = useRef();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -49,10 +62,11 @@ const Contact = () => {
         },
         (error) => {
           setIsSubmitting(false);
-          console.error("Error sending message:", error);
-          toast.error("Failed to send message. Please try again.", {
+          console.error("EmailJS Error:", error);
+          console.error("Error details:", error.text || error.message || error);
+          toast.error(`Failed: ${error.text || error.message || "Please check credentials"}`, {
             position: "top-right",
-            autoClose: 3000,
+            autoClose: 5000,
             hideProgressBar: false,
             closeOnClick: true,
             pauseOnHover: true,
