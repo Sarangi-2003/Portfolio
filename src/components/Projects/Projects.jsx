@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { projects } from "../../constants";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 

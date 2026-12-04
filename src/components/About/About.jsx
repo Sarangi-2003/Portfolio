@@ -1,4 +1,3 @@
-import React from "react";
 import { TypeAnimation } from "react-type-animation";
 import Tilt from "react-parallax-tilt";
 import profileImage from "../../assets/profile.png";
@@ -88,22 +87,18 @@ const About = () => {
           </div>
           
           {/* Stats */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 pt-8 border-t border-white/10">
-            <div className="sm:col-span-1">
+          <div className="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-white/10">
+            <div>
               <p className="text-2xl sm:text-3xl font-bold text-white">Fresher</p>
               <p className="text-xs text-gray-400">Experience Level</p>
             </div>
-            <div className="border-l border-white/10 px-4 sm:col-span-1">
+            <div className="border-l border-white/10 px-4">
               <p className="text-2xl sm:text-3xl font-bold text-white">4</p>
               <p className="text-xs text-gray-400">Projects Built</p>
             </div>
-            <div className="border-l border-white/10 px-4 sm:col-span-1">
+            <div className="border-l border-white/10 px-4">
               <p className="text-2xl sm:text-3xl font-bold text-white">10+</p>
               <p className="text-xs text-gray-400">Technologies</p>
-            </div>
-            <div className="border-l border-white/10 px-4 sm:col-span-1">
-              <p className="text-white font-bold text-sm">Node.js</p>
-              <p className="text-xs text-gray-400">Advanced</p>
             </div>
           </div>
         </div>
@@ -134,6 +129,12 @@ const About = () => {
             <div className="bg-gray-900/80 backdrop-blur-xl border border-white/10 rounded-xl p-3 shadow-xl animate-float" style={{ animationDelay: '0s' }}>
               <p className="text-white font-bold">React</p>
               <p className="text-xs text-gray-400">Expert</p>
+            </div>
+          </div>
+          <div className="absolute bottom-[-60px] -left-4 sm:bottom-[-80px] sm:-left-6 hidden lg:block">
+            <div className="bg-gray-900/80 backdrop-blur-xl border border-white/10 rounded-xl p-3 shadow-xl animate-float" style={{ animationDelay: '1s' }}>
+              <p className="text-white font-bold">Node.js</p>
+              <p className="text-xs text-gray-400">Advanced</p>
             </div>
           </div>
         </div>

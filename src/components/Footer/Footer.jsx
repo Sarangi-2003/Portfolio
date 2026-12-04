@@ -1,4 +1,3 @@
-import React from "react";
 import { FaLinkedin, FaInstagram, FaTelegram, FaGithub, FaEnvelope } from "react-icons/fa";
 
 const Footer = () => {

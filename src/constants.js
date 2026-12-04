@@ -29,12 +29,14 @@ import shopifyLogo from './assets/tech_logo/shopify.png';
 import eclipseLogo from './assets/tech_logo/eclipse.png';
 import iIntelliJ_IDEALogo from './assets/tech_logo/iIntelliJ_IDEA.png';
 import kubernetesLogo from './assets/tech_logo/kubernetes.png';
+import nextLogo from './assets/tech_logo/next.png';
 
 
 
 // Experience Section Logo's
 import jeetLogo from './assets/company_logo/jeet.png';
 import softcrowdtechLogo from './assets/company_logo/softcrowdtech_logo.png';
+import revecultLogo from './assets/company_logo/revecult.png';
 
 // Education Section Logo's
 import gesLogo from './assets/education_logo/ges_logo.png';
@@ -55,6 +57,7 @@ export const SkillsInfo = [
       { name: 'CSS', logo: cssLogo },
       { name: 'JavaScript', logo: javascriptLogo },
       { name: 'React JS', logo: reactjsLogo },
+      { name: 'Next JS', logo: nextLogo },
       { name: 'Redux', logo: reduxLogo },
       { name: 'Tailwind CSS', logo: tailwindcssLogo },
       { name: 'Bootstrap', logo: bootstrapLogo },
@@ -104,8 +107,30 @@ export const SkillsInfo = [
   export const experiences = [
     {
       id: 0,
+      img: revecultLogo,
+      role: "Frontend Developer Intern",
+      company: "REVE CULT Technologies",
+      date: "OCT 2026 - Present",
+      desc: "Developed dynamic and scalable web applications using the MERN stack, handling both frontend and backend development. Collaborated with cross-functional teams to build responsive UI, implement RESTful APIs, and optimize application performance in an agile environment.",
+      skills: [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Bootstrap",
+        "React JS",
+        "Next JS",
+        "Tailwind CSS",
+        "Hostinger",
+        "GitHub",
+        "Firebase",
+        "Redux",
+        "Typescript",
+      ],
+    },
+    {
+      id: 1,
       img: softcrowdtechLogo,
-      role: "Fullstack Java Developer",
+      role: "Fullstack Java Developer Intern",
       company: "Softcrowd Technologies",
       date: "Sept 2022 - Feb 2023",
       desc: "Developed dynamic and scalable web applications using the MERN stack, handling both frontend and backend development. Collaborated with cross-functional teams to build responsive UI, implement RESTful APIs, and optimize application performance in an agile environment.",
@@ -125,7 +150,7 @@ export const SkillsInfo = [
       ],
     },
     {
-      id: 1,
+      id: 2,
       img: jeetLogo,
       role: "Android developer",
       company: "JEET Square Technologies",
