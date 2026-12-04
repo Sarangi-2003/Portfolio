@@ -180,7 +180,7 @@ const Contact = () => {
             {/* Contact Info */}
             <div className="grid grid-cols-3 gap-4 pt-4 border-t border-white/10">
               <a
-                href="mailto:sarangilachake@gmail.com"
+                href="mailto:sarangilachake2003@gmail.com"
                 className="flex flex-col items-center gap-1 p-3 bg-white/5 rounded-xl hover:bg-white/10 transition-colors"
               >
                 <FaEnvelope className="text-purple-400 w-4 h-4" />

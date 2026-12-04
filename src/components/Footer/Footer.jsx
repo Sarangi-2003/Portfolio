@@ -97,7 +97,7 @@ const Footer = () => {
             <h4 className="text-white font-semibold mb-4">Get In Touch</h4>
             <div className="space-y-3">
               {[
-                { icon: FaEnvelope, text: "sarangilachake@gmail.com", link: "mailto:sarangilachake@gmail.com" },
+                { icon: FaEnvelope, text: "sarangilachake2003@gmail.com", link: "mailto:sarangilachake2003@gmail.com" },
                 { icon: FaGithub, text: "github.com/Sarangi-2003", link: "https://github.com/Sarangi-2003" },
                 { icon: FaLinkedin, text: "linkedin.com/in/sarangi-lachake", link: "https://linkedin.com/in/sarangi-lachake-12031b233" },
               ].map((item, index) => (
