@@ -222,7 +222,7 @@ export const SkillsInfo = [
       image: portfolioLogo,
       tags: ["React JS", "Tailwind CSS", "Animation", "Javascript"],
       github: "https://github.com/Sarangi-2003/Portfollio-Website",
-      vercel: "https://portfollio-website-iota.vercel.app/",
+      vercel: "https://portfolio-self-psi-cyddjkp1lw.vercel.app/",
     },
     {
       id: 3,

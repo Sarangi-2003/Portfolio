@@ -123,12 +123,12 @@ const Navbar = () => {
         <div className="md:hidden">
           {isOpen ? (
             <FiX
-              className="text-2xl text-[#8245ec] cursor-pointer p-2 rounded-lg hover:bg-white/5 transition-colors"
+              className="text-3xl text-[#8245ec] cursor-pointer p-3 rounded-lg hover:bg-white/5 transition-colors"
               onClick={() => setIsOpen(false)}
             />
           ) : (
             <FiMenu
-              className="text-2xl text-[#8245ec] cursor-pointer p-2 rounded-lg hover:bg-white/5 transition-colors"
+              className="text-3xl text-[#8245ec] cursor-pointer p-3 rounded-lg hover:bg-white/5 transition-colors"
               onClick={() => setIsOpen(true)}
             />
           )}
