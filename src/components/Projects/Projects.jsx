@@ -56,10 +56,11 @@ const Projects = () => {
             style={{ animationDelay: `${index * 150}ms` }}
           >
             {/* Image with overlay */}
-            <div className="relative aspect-video overflow-hidden">
+            <div className="relative aspect-square sm:aspect-video overflow-hidden">
               <img
                 src={project.image}
                 alt={project.title}
+                loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
               {/* Gradient overlay */}
@@ -130,6 +131,7 @@ const Projects = () => {
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.title}
+                  loading="lazy"
                   className="w-full h-full object-cover"
                 />
               </div>
