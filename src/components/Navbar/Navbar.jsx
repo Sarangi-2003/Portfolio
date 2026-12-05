@@ -120,15 +120,17 @@ const Navbar = () => {
         </div>
 
         {/* Mobile Menu Icons */}
-        <div className="md:hidden">
+        <div className="md:hidden flex items-center">
           {isOpen ? (
             <FiX
-              className="text-4xl text-[#8245ec] cursor-pointer p-4 rounded-lg hover:bg-white/5 transition-colors"
+              size={36}
+              className="text-[#8245ec] cursor-pointer p-4 rounded-lg hover:bg-white/5 transition-colors"
               onClick={() => setIsOpen(false)}
             />
           ) : (
             <FiMenu
-              className="text-4xl text-[#8245ec] cursor-pointer p-4 rounded-lg hover:bg-white/5 transition-colors"
+              size={36}
+              className="text-[#8245ec] cursor-pointer p-4 rounded-lg hover:bg-white/5 transition-colors"
               onClick={() => setIsOpen(true)}
             />
           )}
