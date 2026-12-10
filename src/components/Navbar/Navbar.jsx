@@ -10,31 +10,30 @@ const Navbar = () => {
   // Check scroll and change navbar background + active section
   useEffect(() => {
     const sections = document.querySelectorAll("section[id]");
-    
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: "-20% 0px -60% 0px",
-        threshold: 0.1,
-      }
-    );
-
-    sections.forEach((section) => observer.observe(section));
 
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
+
+      // Determine active section based on scroll position
+      let currentSection = "about";
+      const scrollPosition = window.scrollY + window.innerHeight * 0.3;
+
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        const sectionTop = rect.top + window.scrollY;
+        const sectionHeight = rect.height;
+        if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+          currentSection = section.id;
+        }
+      });
+
+      setActiveSection(currentSection);
     };
 
     window.addEventListener("scroll", handleScroll);
-    
+    handleScroll(); // Initial call
+
     return () => {
-      sections.forEach((section) => observer.unobserve(section));
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
@@ -123,13 +122,13 @@ const Navbar = () => {
         <div className="md:hidden flex items-center">
           {isOpen ? (
             <FiX
-              size={36}
+              size={64}
               className="text-[#8245ec] cursor-pointer p-4 rounded-lg hover:bg-white/5 transition-colors"
               onClick={() => setIsOpen(false)}
             />
           ) : (
             <FiMenu
-              size={36}
+              size={64}
               className="text-[#8245ec] cursor-pointer p-4 rounded-lg hover:bg-white/5 transition-colors"
               onClick={() => setIsOpen(true)}
             />

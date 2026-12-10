@@ -47,7 +47,7 @@ const Projects = () => {
       </div>
 
       {/* Projects Grid */}
-      <div className="relative z-10 grid gap-6 sm:gap-8 lg:gap-10 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="relative z-10 grid gap-4 sm:gap-6 md:gap-8 lg:gap-10 grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
         {projects.map((project, index) => (
           <div
             key={project.id}
@@ -56,7 +56,7 @@ const Projects = () => {
             style={{ animationDelay: `${index * 150}ms` }}
           >
             {/* Image with overlay */}
-            <div className="relative aspect-square sm:aspect-video overflow-hidden">
+            <div className="relative aspect-[4/3] sm:aspect-video overflow-hidden">
               <img
                 src={project.image}
                 alt={project.title}

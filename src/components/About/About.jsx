@@ -61,7 +61,7 @@ const About = () => {
           {/* Resume Button */}
           <div className="flex flex-col sm:flex-row gap-4">
             <a
-              href="https://drive.google.com/file/d/15_C3iPdKHn50Cob5oyEfd7Wjtm7s5ygN/view?usp=drive_link"
+              href="https://drive.google.com/file/d/1eRRzTYTH63_ldk81TRiuuUrt01SvkF_j/view?usp=drive_link"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 text-white py-3 px-8 rounded-xl text-base sm:text-lg font-bold transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-purple-500/25"
